@@ -7,9 +7,7 @@ import showOpenFilePicker from "@lichtblick/suite-base/util/showOpenFilePicker";
 
 const jsonOptions: OpenFilePickerOptions = {
   multiple: true,
-  types: [
-    { description: "JSON Files", accept: { "application/json": [".json"] } },
-  ],
+  types: [{ description: "JSON Files", accept: { "application/json": [".json"] } }],
 };
 
 describe("showOpenFilePicker", () => {
@@ -30,29 +28,26 @@ describe("showOpenFilePicker", () => {
   it("returns an empty array when the native picker is aborted", async () => {
     window.showOpenFilePicker = jest
       .fn()
-      .mockRejectedValue(
-        Object.assign(new Error("aborted"), { name: "AbortError" }),
-      );
+      .mockRejectedValue(Object.assign(new Error("aborted"), { name: "AbortError" }));
 
     await expect(showOpenFilePicker(jsonOptions)).resolves.toEqual([]);
   });
 
   describe("without window.showOpenFilePicker", () => {
     beforeEach(() => {
-      (window as { showOpenFilePicker?: unknown }).showOpenFilePicker =
-        undefined;
+      (window as { showOpenFilePicker?: unknown }).showOpenFilePicker = undefined;
     });
 
     it("falls back to a file input and wraps picked files in handles", async () => {
       const file = new File(["{}"], "layout.json", {
         type: "application/json",
       });
-      const click = jest
-        .spyOn(HTMLInputElement.prototype, "click")
-        .mockImplementation(function (this: HTMLInputElement) {
-          Object.defineProperty(this, "files", { value: [file] });
-          this.dispatchEvent(new Event("change"));
-        });
+      const click = jest.spyOn(HTMLInputElement.prototype, "click").mockImplementation(function (
+        this: HTMLInputElement,
+      ) {
+        Object.defineProperty(this, "files", { value: [file] });
+        this.dispatchEvent(new Event("change"));
+      });
 
       const handles = await showOpenFilePicker(jsonOptions);
 
@@ -66,11 +61,11 @@ describe("showOpenFilePicker", () => {
     });
 
     it("returns an empty array when the file input is cancelled", async () => {
-      jest
-        .spyOn(HTMLInputElement.prototype, "click")
-        .mockImplementation(function (this: HTMLInputElement) {
-          this.dispatchEvent(new Event("cancel"));
-        });
+      jest.spyOn(HTMLInputElement.prototype, "click").mockImplementation(function (
+        this: HTMLInputElement,
+      ) {
+        this.dispatchEvent(new Event("cancel"));
+      });
 
       await expect(showOpenFilePicker(jsonOptions)).resolves.toEqual([]);
     });
