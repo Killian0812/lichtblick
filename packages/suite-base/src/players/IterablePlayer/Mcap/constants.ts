@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: MPL-2.0
 
 /** Default CachedFilelike cache size for RemoteFileReadable. */
-export const DEFAULT_CACHE_SIZE_BYTES = 1024 * 1024 * 500; // 500MiB
+// Must comfortably exceed the read-ahead buffer (see getNewConnection.ts) so read-ahead data is
+// not evicted before the reader consumes it.
+export const DEFAULT_CACHE_SIZE_BYTES = 1024 * 1024 * 1024; // 1 GiB
 
 // Enough for the MCAP header; keeps speculative chunk data from competing with summary downloads.
 export const STARTUP_READ_AHEAD_BUFFER_BYTES = 64 * 1024;
