@@ -267,7 +267,10 @@ export class IterablePlayer implements Player {
       const MEGABYTE_IN_BYTES = 1024 * 1024;
       const bufferInterface = new BufferedIterableSource(source, {
         readAheadDuration,
-        maxCacheSizeBytes: 300 * MEGABYTE_IN_BYTES, // 300mb
+        // Bytes of decompressed message data buffered ahead of playback. High-rate recordings
+        // (e.g. several lidars, ~300 MB/s) need several seconds of headroom to ride out remote
+        // read latency spikes; 300 MB held less than one second.
+        maxCacheSizeBytes: 2048 * MEGABYTE_IN_BYTES, // 2 GiB
       });
       this.#bufferImpl = bufferInterface;
       this.#deserializingSource = new DeserializingIterableSource(bufferInterface);

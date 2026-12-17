@@ -17,7 +17,9 @@ import { isOverlapping } from "intervals-fn";
 
 import { Range, isRangeCoveredByRanges, missingRanges } from "./ranges";
 
-const READ_AHEAD_BUFFER_SIZE = 50 * 1024 * 1024; // 50 MB
+// Sized for high-rate recordings (100+ MB/s): small read-ahead lets a single slow range response
+// stall playback. Bounded by the CachedFilelike cache size.
+export const READ_AHEAD_BUFFER_SIZE = 256 * 1024 * 1024; // 256 MiB
 
 // Based on a number of properties this function determines if a new connection should be opened or
 // not. It can be used for any type of ranges, be it bytes, timestamps, or something else.

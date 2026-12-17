@@ -46,14 +46,14 @@ describe("RemoteFileReadable", () => {
   });
 
   describe("constructor", () => {
-    it("should use default 500MiB cache size when none provided", () => {
+    it("should use default 1GiB cache size when none provided", () => {
       // Given a URL without custom cache size
       // When creating a RemoteFileReadable
       new RemoteFileReadable(testUrl);
 
-      // Then CachedFilelike should be created with 500MiB default
+      // Then CachedFilelike should be created with the 1GiB default
       expect(CachedFilelike).toHaveBeenCalledWith(
-        expect.objectContaining({ cacheSizeInBytes: 1024 * 1024 * 500 }),
+        expect.objectContaining({ cacheSizeInBytes: 1024 * 1024 * 1024 }),
       );
     });
 
